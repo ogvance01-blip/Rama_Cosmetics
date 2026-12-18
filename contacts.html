@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+       <meta charset="UTF-8">
+       <meta name="viewpoint" content="width=device-width, initial-scale=1.0">
+       <title>Rama Cosmetics | Contacts</title>
+       <link rel="stylesheet" href="style.css">
+       <script src="script.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">☰ Menu</button>
+                <nav id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="contacts.html">Contacts</a>
+            </nav>
+        </header>
+
+        <main>
+            <section>
+                <h1>Contact Us</h1>
+                <p>Ask about a product or place an order.</p>
+
+                <form id="contact-form" novalidate>
+                    <div>
+                        <label for="name">Full name</label>
+                        <input type="text" id="name" name="name">
+                        <span class="error"></span>
+                    </div>
+
+                    <div>
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" name="email">
+                        <span class="error"></span>
+                    </div>
+
+                    <div>
+                        <label for="topic">Topic</label>
+                        <select id="topic" name="topic" >
+                          <option value="">Choose a topic</option>
+                          <option value="order">Place an order</option>
+                          <option value="advice">Product advice</option>
+                          <option value="other">Something else</option>
+                        </select>
+                        <span class="error"></span>
+                    </div>
+
+                    <div>
+                        <label for="messages">Message</label>
+                        <textarea id="message" name="message" rows="5"></textarea>
+                        <span class="error"></span>
+                    </div>
+
+                    <button type="submit">Send Message</button>
+                    <p id="form-success" role="status" hidden>Thank you! Your message has been received.</p>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Rama Cosmetics. All rights reserved.</p>
+        </footer>
+    </body>
+</html>

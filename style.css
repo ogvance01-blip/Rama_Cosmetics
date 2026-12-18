@@ -1,0 +1,213 @@
+/* Rama Cosmetics - style.css */
+
+body{
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #fff8f6;
+    color: #2d2326;
+    line-height: 1.6;
+}
+
+/* Header and navigation */
+header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ecd5db;
+    padding: 1rem 2rem;
+}
+
+nav a {
+    color: #b03a5b;
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 1.2rem;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Main Content */
+main {
+    padding: 2rem;
+}
+
+section{
+    margin-bottom: 2rem;
+}
+
+h1, h2 {
+    color: #b03a5b;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    background-color: #f6dde3;
+    border-radius: 12px;
+    padding: 0.5rem;
+}
+
+/* Form */
+form div {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+input, select, text area {
+    width: 100%;
+    max-width: 420px;
+    padding: 0.6rem;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1px solid #ecd5db;
+    border-radius: 8px;
+}
+
+button {
+    background-color: #b03a5b;
+    color: #ffffff;
+    border: none;
+    padding: 0.7rem 1.4rem;
+    font-size: 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #8a2644;
+}
+
+/* Footer */
+footer {
+    background-color: #ffffff;
+    border-top: 1px solid #ecd5db;
+    padding: 1rem 2rem;
+    text-align: center;
+    color: #6e5d52;
+}
+
+/* ---------- Layout (Flexbox and Grid) ---------- */
+
+/* Flexbox: navigation bar in a row */
+nav{
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+
+nav a{
+    margin-right: 0;
+}
+
+/* Flexbox: footer stays at the bottom of short pages */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* Grid: product images in a responsive grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.product-grid img {
+    width: 100%;
+}
+
+/* ---------- Responsive (mobile-friendly) ---------- */
+
+@media (max-width: 768px) {
+    header {
+        padding: 1rem;
+    }
+
+    main {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    /* Two product column on Tablets and large phones */
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Form fields use the full width */
+    input, select, textarea {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px){
+    /* Stack navigation links vertically on small phones */
+    nav{
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+
+    /* One product per row */
+    .product-grid {
+        grid-template-columns: 1fr;
+    } 
+
+    /* Full-width button */
+    button {
+        width: 100%;
+    }
+}
+
+/* ---------- JavaScript features ---------- */
+
+.error {
+  display: block;
+  color: #c0243f;
+  font-size: 0.9rem;
+  min-height: 1.2em;
+}
+
+#form-success {
+  background-color: #e3f6e9;
+  color: #1b5e34;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+#form-success[hidden] {
+  display: none;
+}
+
+#menu-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #menu-toggle {
+    display: inline-block;
+    width: auto;
+    margin-bottom: 0.6rem;
+  }
+
+  nav {
+    display: none;
+    flex-direction: column;
+  }
+
+  nav.open {
+    display: flex;
+  }
+}
